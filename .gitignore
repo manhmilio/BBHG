@@ -1,0 +1,15 @@
+# Secrets - KHONG BAO GIO commit (chua API key/secret that)
+.env
+
+# Virtualenv
+venv/
+__pycache__/
+*.pyc
+
+# Log & state runtime (sinh ra khi chay bot, khong phai source code)
+logs/
+*.log
+grid_bot_log.csv
+trade_events.jsonl
+periodic_report_state.json
+cycle_state_*.json

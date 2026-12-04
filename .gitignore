@@ -13,3 +13,4 @@ grid_bot_log.csv
 trade_events.jsonl
 periodic_report_state.json
 cycle_state_*.json
+trade_stats.json

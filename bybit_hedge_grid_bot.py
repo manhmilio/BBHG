@@ -8226,6 +8226,10 @@ def main():
               "lenh cu cho den khi dong) | KHONG gioi han so lenh/ngay",
               BYBIT_MODE, MAX_RISK_USD, M11_RR, LEVERAGE, len(_TIER_STRATEGIES), SLOTS_PER_STRATEGY, n_active_slots,
               n_active_slots, n_disabled_slots, sorted(DISABLED_STRATEGIES) or "-")
+    send_discord(
+        f"🟢 BOT KHOI DONG | mode={BYBIT_MODE} | leverage=x{LEVERAGE} | "
+        f"{n_active_slots}/{len(_TIER_STRATEGIES)} luong dang hoat dong (toi da {n_active_slots} lenh mo cung luc)"
+    )
     ex = Exchange()
     guard = DailyRiskGuard(ex)
     history = TradeHistory(STATS_FILE)
@@ -8491,11 +8495,15 @@ if __name__ == "__main__":
             break  # main() chi return binh thuong neu co logic dung han (hien khong co) - thoat han
         except KeyboardInterrupt:
             log.info("Nhan Ctrl+C - dung bot theo yeu cau nguoi dung.")
+            try:
+                send_discord("🔴 BOT DA DUNG (Ctrl+C - theo yeu cau nguoi dung).")
+            except Exception:
+                pass
             break
         except Exception as e:
             log.exception("main() bi loi khong luong truoc - TU DONG KHOI DONG LAI sau 5s: %s", e)
             try:
-                send_discord(f"CANH BAO: bot gap loi khong luong truoc va dang tu khoi dong lai: {e}")
+                send_discord(f"⚠️ CANH BAO: bot gap loi khong luong truoc va dang tu khoi dong lai: {e}")
             except Exception:
                 pass
             time.sleep(5)

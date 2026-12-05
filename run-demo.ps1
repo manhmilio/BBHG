@@ -52,5 +52,5 @@ try {
 } finally {
     # Chay khi nhan Ctrl+C trong cua so nay (PowerShell dam bao finally
     # chay truoc khi script thoat hoan toan cho truong hop nay).
-    Send-DiscordNotice "🔴 BOT DA DUNG (Ctrl+C trong run-demo.ps1 - nguoi dung dung thu cong)."
+    Send-DiscordNotice "[DUNG] BOT DA DUNG (Ctrl+C trong run-demo.ps1 - nguoi dung dung thu cong)."
 }
